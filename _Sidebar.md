@@ -1,0 +1,32 @@
+* [Home][home]
+* [Installation][install]
+* [Testing][test]
+* [Creating Databases][databases]
+* [Marcotti ETL Tool][etl]
+* [Contribute][contribute]
+* [Best Practices][cookbook]
+* Common Data Models
+    * [Overview][overview]
+    * [Personnel][personnel]
+    * [Match][match]
+    * [Match Events][events]
+* [Club Data Models][club]
+* [National Team Data Models][natl]
+* [Data Supplier Data Models][suppliers]
+* [Enumerated Types][enums]
+
+[home]: https://github.com/soccermetrics/marcotti-events/wiki
+[install]: https://github.com/soccermetrics/marcotti-events/wiki/Installation
+[test]: https://github.com/soccermetrics/marcotti-events/wiki/Testing
+[databases]: https://github.com/soccermetrics/marcotti-events/wiki/How-To-Create-Marcotti-Databases
+[etl]: https://github.com/soccermetrics/marcotti-events/wiki/Marcotti-Data-ETL-Tool
+[contribute]: https://github.com/soccermetrics/marcotti-events/wiki/Contributing-to-Marcotti
+[cookbook]: https://github.com/soccermetrics/marcotti-events/wiki/Marcotti-Best-Practices-and-Cookbook
+[overview]: https://github.com/soccermetrics/marcotti-events/wiki/Common-Data-Models:-Overview
+[personnel]: https://github.com/soccermetrics/marcotti-events/wiki/Common-Data-Models:-Personnel
+[match]: https://github.com/soccermetrics/marcotti-events/wiki/Common-Data-Models:-Match
+[events]: https://github.com/soccermetrics/marcotti-events/wiki/Common-Data-Models:-Events
+[club]: https://github.com/soccermetrics/marcotti-events/wiki/Club-Data-Models
+[natl]: https://github.com/soccermetrics/marcotti-events/wiki/National-Team-Data-Models
+[suppliers]: https://github.com/soccermetrics/marcotti-events/wiki/Supplier-Data-Models
+[enums]: https://github.com/soccermetrics/marcotti-events/wiki/Enumerated-Types
