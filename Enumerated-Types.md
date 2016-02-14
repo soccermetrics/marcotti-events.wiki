@@ -10,45 +10,48 @@ The `name` field represents the string associated with the enumerated type's val
 In case the `name` field isn't descriptive enough, the `description` field contains more information.  Most of the 
 time, the `name` and `description` fields are the same, so the `description` field is added only where necessary.
 
-* [BodypartType](#bodypart)
-* [CardType](#card)
-* [ConfederationType](#confederation)
-* [FoulEventType](#foul)
-* [GroupRoundType](#group-round)
-* [KnockoutRoundType](#knockout-round)
-* [NameOrderType](#name-order)
-* [PositionType](#position)
-* [ShotEventType](#shot-event)
-* [ShotOutcomeType](#shot-outcome)
-* [SurfaceType](#surface)
-* [WeatherConditionType](#weather)
+* [Action Type](#action-type)
+* [Confederation Type](#confederation)
+* [Group Round Type](#group-round)
+* [Knockout Round Type](#knockout-round)
+* [Modifier Category Type](#modifier-category)
+* [Modifier Type](#modifier)
+* [Name Order Type](#name-order)
+* [Position Type](#position)
+* [Surface Type](#surface)
+* [Weather Condition Type](#weather)
 
 
-## [Bodypart Type](#bodypart)
+## [Action Type](#action-type)
 
-The **Bodypart** enumerated type describes the parts of the body used to take shots or score goals.
+The **Action** enumerated type describes the specific action that occurs within the match event of the football match.
 
 Value | Name | Description
 ------|------|-------
-left_foot | Left foot |
-right_foot | Right foot |
-foot | Foot | Don't know which one
-head | Head |
-chest | Chest |
-other | Other | Body part other than feet, chest, or head
-unknown | Unknown | Don't know which body part
-
-
-## [Card Type](#card)
-
-The **Card** enumerated type describes the type of disciplinary card shown to a player.
-
-Value | Name | Description
-------|------|-------
-yellow | Yellow | Yellow card
-yellow_red | Yellow/Red | Second yellow card
-red | Red | Direct red card
-
+start_period | Start Period | Kickoff to start match period
+end_period | End Period | Referee declares end of match period
+ball_pass | Pass | Attempted movement of ball between teammates
+dribble | Dribble | Movement of player with ball at feet
+cross | Cross | Ball played in from wide areas into penalty area
+throwin | Throw-In | Overhead throw from touchlines to restart play
+ball_out | Out of Play | Ball leaves the playing area (endline or touchline) and play is stopped
+shot | Shot | Intentional striking of ball toward opposing goal
+goal | Goal | You know this one
+assist | Assist | Event led directly to a goal
+penalty | Penalty | Penalty kick in match (**NOT** shootout penalty)
+offside | Offside | Player in offside position
+save | Save | Shot on goal saved by goalkeeper
+foul | Foul | Infraction that results in a free kick
+card | Card | Booking events
+error | Error | Unforced mistake that results in a scoring opportunity
+challenge | Challenge | An attempt to win the ball along the ground or in air
+block | Block | Outfield player blocks away shot, cross, or pass
+interception | Interception | Outfield player prevents pass from reaching target **and** maintains possession
+clearance | Clearance | Ball hit away from defensive area or out of play while player under pressure
+corner_kick | Corner Kick | Self-explanatory
+free_kick | Free Kick | Indirect or direct kicks given after a foul
+substitution | Substitution | Player substitution or withdrawal
+shootout | Shootout Penalty | Penalty kick in a shootout tiebreaker
 
 ## [Confederation Type](#confederation)
 
@@ -63,34 +66,6 @@ north_america | CONCACAF | Confederation of North, Central American, and Caribbe
 oceania | OFC | Oceania Football Confederation
 south_america | CONMEBOL | South American Football Confederation
 fifa | FIFA | International Federation of Association Football
-
-
-## [Foul Event Type](#foul)
-
-The **Foul Event** enumerated type describes the foul events that led to penalties and bookings.
-
-Value | Name
-------|-----
-unknown | Unknown
-handball | Handball
-holding | Holding
-off_ball | Off-ball infraction
-dangerous | Dangerous play
-reckless | Reckless challenge
-over_celebration | Excessive celebration
-simulation | Simulation
-dissent | Dissent
-repeated_fouling | Persistent infringement
-delay_restart | Delaying restart
-encroachment | Dead ball encroachment
-field_unauthorized | Unauthorized field entry/exit
-serious_foul_play | Serious foul play
-violent_conduct | Violent conduct
-verbal_abuse | Offensive/abusive language or gestures
-spitting | Spitting
-professional | Professional foul
-unsporting | Unsporting behavior
-handball_block_goal | Handball denied obvious scoring opportunity
 
 
 ## [Group Round Type](#group-round)
@@ -143,6 +118,155 @@ prelim_final | Preliminary Final
 grand_final | Grand Final
 
 
+## [Modifier Category Type](#modifier-category)
+
+The **Modifier Category** enumerated type describes the categories under which action modifiers are grouped.
+
+Value | Name 
+------|------
+substitution | Substitution 
+bodypart | Body Part 
+goal_region | Goal Region 
+shot_direction | Shot Direction 
+field_sector | Field Sector 
+play_outcome | Play Outcome 
+setpiece_type | Set-piece Type 
+shot_type | Shot Type 
+foul_type | Foul Type 
+card_type | Card Type 
+shot_distance | Shot Distance 
+goalkeeper | Goalkeeper Action
+shot_outcome | Shot Outcome 
+important | Important Play 
+misc | Miscellaneous 
+
+
+## [Modifier Type](#modifier)
+
+The **Modifier** enumerated type describes the modifying information to event actions. 
+
+Value | Name | Modifier Category
+------|------|------------------
+chest | Chest | Body Part 
+foot | Foot | Body Part 
+hand | Hand | Body Part 
+head | Head | Body Part 
+left_foot | Left foot | Body Part 
+right_foot | Right foot | Body Part 
+other_body_part | Other body part | Body Part 
+unknown_body_part | Unknown body part | Body Part 
+red | Red | Card Type 
+yellow | Yellow | Card Type 
+yellow_red | Yellow/Red | Card Type 
+center_flank | Center Flank | Field Sector 
+center_goal_area | Central Goal Area | Field Sector 
+center_penalty_area | Central Penalty Area | Field Sector 
+left_byline | Left Byline | Field Sector 
+left_channel | Left Channel | Field Sector 
+left_flank | Left Flank | Field Sector 
+left_goal_area | Left Goal Area | Field Sector 
+left_penalty_area | Left Penalty Area | Field Sector 
+left_wing | Left Wing | Field Sector 
+own_half | Own Half | Field Sector 
+penalty_spot | Penalty Spot | Field Sector 
+right_byline | Right Byline | Field Sector 
+right_channel | Right Channel | Field Sector 
+right_flank | Right Flank | Field Sector 
+right_goal_area | Right Goal Area | Field Sector 
+right_penalty_area | Right Penalty Area | Field Sector 
+right_wing | Right Wing | Field Sector 
+dangerous | Dangerous play | Foul Type 
+encroachment | Dead ball encroachment | Foul Type 
+delay_restart | Delaying restart | Foul Type 
+dissent | Dissent | Foul Type 
+over_celebration | Excessive celebration | Foul Type 
+handball | Handball | Foul Type 
+handball_block_goal | Handball denied obvious scoring opportunity | Foul Type 
+holding | Holding | Foul Type 
+off_ball | Off-ball infraction | Foul Type 
+verbal_abuse | Offensive/abusive language or gestures | Foul Type 
+repeated_fouling | Persistent infringement | Foul Type 
+professional | Professional foul | Foul Type 
+reckless | Reckless challenge | Foul Type 
+serious_foul_play | Serious foul play | Foul Type 
+simulation | Simulation | Foul Type 
+spitting | Spitting | Foul Type 
+field_unauthorized | Unauthorized field entry/exit | Foul Type 
+unknown_foul | Unknown Foul | Foul Type 
+unsporting | Unsporting behavior | Foul Type 
+violent_conduct | Violent conduct | Foul Type 
+lower_center | Lower Center | Goal Region 
+lower_left | Lower Left | Goal Region 
+lower_right | Lower Right | Goal Region 
+upper_center | Upper Center | Goal Region 
+upper_left | Upper Left | Goal Region 
+upper_right | Upper Right | Goal Region 
+block | Block | Goalkeeper Action
+catch | Catch | Goalkeeper Action
+deflect | Deflect away | Goalkeeper Action
+fumble | Fumble | Goalkeeper Action
+kick_away | Goalkeeper kick away | Goalkeeper Action
+parry | Parry | Goalkeeper Action
+punch | Punch | Goalkeeper Action
+smother | Smother | Goalkeeper Action
+tip_over | Tip over bar | Goalkeeper Action
+anti | Anti KPI | Important Play 
+kpi | KPI | Important Play 
+free | Undefended | Important Play 
+crowd_disturbance | Crowd disturbance/invasion | Miscellaneous 
+restart_play | Play restarted | Miscellaneous 
+player_injury | Player injury stops play | Miscellaneous 
+result_ball_out | Ball Out | Play Outcome 
+result_clearance | Clearance | Play Outcome 
+result_cross | Cross | Play Outcome 
+result_foul | Foul | Play Outcome 
+result_free_kick | Free Kick | Play Outcome 
+result_open_play | Open Play | Play Outcome 
+result_pass | Pass | Play Outcome 
+result_penalty | Penalty | Play Outcome 
+result_shot | Shot | Play Outcome 
+attacking | Attacking | Set-piece Type 
+defending | Defending | Set-piece Type 
+direct | Direct | Set-piece Type 
+indirect | Indirect | Set-piece Type 
+far_post | Far post | Shot Direction 
+inswinger | Inswinger | Shot Direction 
+near_post | Near post | Shot Direction 
+outswinger | Outswinger | Shot Direction 
+wide_left_post | Wide of left post | Shot Direction 
+wide_right_post | Wide of right post | Shot Direction 
+blocked | Blocked | Shot Outcome 
+goal | Goal | Shot Outcome 
+bar | Hit crossbar | Shot Outcome 
+wall | Hit defensive wall | Shot Outcome 
+post | Hit post | Shot Outcome 
+mishit | Mishit | Shot Outcome 
+over | Over crossbar | Shot Outcome 
+saved | Saved | Shot Outcome 
+wide | Wide of posts | Shot Outcome 
+tap_in | Close-range redirection | Shot Type 
+curled | Curled | Shot Type 
+deflected | Deflected | Shot Type 
+floated | Floated | Shot Type 
+scramble | Goalmouth scramble | Shot Type 
+half_volley | Half-volley | Shot Type 
+header | Header | Shot Type 
+lob | Lob | Shot Type 
+overhead_kick | Overhead kick | Shot Type 
+placed | Placed | Shot Type 
+power | Power | Shot Type 
+shot_corner | Shot from corner kick | Shot Type 
+shot_counter | Shot from counterattack play | Shot Type 
+shot_freekick | Shot from free kick | Shot Type 
+shot_throwin | Shot from throw in | Shot Type 
+volley | Volley | Shot Type 
+injury | Injury | Substitution 
+sub_off | Subbed off | Substitution 
+sub_on | Subbed on | Substitution 
+tactical | Tactical | Substitution 
+withdrawal | Withdrawal | Substitution 
+
+
 ## [Naming Order Type](#name-order)
 
 The **Name Order** enumerated type describes the naming order conventions for people's names.
@@ -165,50 +289,6 @@ defender | Defender |
 midfielder | Midfielder |
 forward | Forward |
 unknown | Unknown | Unknown position
-
-
-## [ShotEventType](#shot-event)
-
-The **Shot Event** enumerated type describes the events in which a shot on goal took place.
-
-Value | Name
-------|-----
-unknown | Unknown
-cross_fk | Cross from free kick
-cross_ck | Cross from corner kick
-cross_throw | Cross from throw-in
-cross_open_play | Cross from open play
-olympic | Direct from corner kick
-free_kick | Direct from free kick
-flick_ck | Flick on from corner kick
-flick_fk | Flick on from direct free kick
-flick_ifk | Flick on from indirect free kick
-flick_throw | Flick on from throw-in
-one_v_one | Through pass creates 1-v-1
-scramble | Contested scramble
-redirected | Close-range re-direction
-deflection | Deflected shot
-shot_6_box | Shot inside goal area
-shot_18_box | Shot inside penalty area
-shot_outside | Shot outside penalty area
-rebound | Shot following rebound
-giveaway | Shot following defensive giveaway
-round_keeper | Maneuver around goalkeeper
-
-
-## [ShotOutcomeType](#shot-outcome)
-
-The **Shot Outcome** enumerated type describes the outcomes of a shot on goal.
-
-Value | Name | Description
-------|------|-------
-goal | Goal |
-miss | Miss | Not a goal (exact outcome unknown)
-save | Save | Save by goalkeeper
-wide | Wide of post | 
-over | Over crossbar |
-post | Hit post |
-bar | Hit crossbar |
 
 
 ## [SurfaceType](#surface)
