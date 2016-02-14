@@ -1,5 +1,5 @@
 This section will describe the Extraction, Transformation, and Load (ETL) tools that read match data into the 
-Marcotti databases. Just an outline of what will be fleshed out later.
+Marcotti-Events databases. Just an outline of what will be fleshed out later.
 
 ## ETL Process
 

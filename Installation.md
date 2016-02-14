@@ -1,4 +1,4 @@
-Marcotti is written in Python and uses the [SQLAlchemy](http://www.sqlalchemy.org) library extensively.
+Marcotti-Events is written in Python and uses the [SQLAlchemy](http://www.sqlalchemy.org) library extensively.
 
 While not required, [virtualenv](https://pypi.python.org/pypi/virtualenv) is strongly recommended and
 [virtualenvwrapper](https://pypi.python.org/pypi/virtualenvwrapper) is very convenient.

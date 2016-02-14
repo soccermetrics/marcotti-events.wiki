@@ -1,9 +1,9 @@
-There are two types of databases that can be created with the Marcotti data schemas:
+There are two types of databases that can be created with the Marcotti-Events data schemas:
 
 * **Club** databases, for matches involving club teams
 * **National Team** databases, for matches involving national selections.
 
-In order to create a Marcotti database, we follow these steps:
+In order to create a Marcotti-Events database, we follow these steps:
 
 * Complete the database configuration settings
 * Create an empty database
@@ -90,11 +90,11 @@ marcotti = Marcotti(LocalConfig())
 marcotti.create_db(ClubSchema)
 ```
 
-Most of the entities with pre-defined values, such as Confederations, Naming Order, and Fouls, are defined as 
-custom data types.  There are four remaining entities that can't be converted to enumerated types as easily -- 
-**Countries**, **Positions**, **Surfaces**, and **Timezones** -- so these are implemented as lookup tables and loaded
-in the `create_db()` method.  A fifth table, the **Seasons** table, is loaded with a range of years to represent 
-calendar- and split-year seasons.
+Most of the entities with pre-defined values, such as Confederations, Naming Order, and Weather Conditions, are defined
+as custom data types.  There are five remaining entities that can't be converted to enumerated types as easily -- 
+**Countries**, **Modifiers**, **Positions**, **Surfaces**, and **Timezones** -- so these are implemented as lookup 
+tables and loaded in the `create_db()` method.  A fifth table, the **Seasons** table, is loaded with a range of years
+to represent calendar- and split-year seasons.
 
 If the `interface` module is run from the command line, it will create the tables in the database and populate the 
 remaining validation tables:
@@ -111,11 +111,11 @@ positions.[csv,json] | Positions
 surfaces.[csv,json]  | Surfaces
 timezones.[csv,json] | Timezones
 
-## Loading Data into Marcotti Database
+## Loading Data into Marcotti-Events Database
 
-Marcotti ships with Extract, Transform, and Load (ETL) tools to preprocess and load match data into the Marcotti 
+Marcotti ships with Extract, Transform, and Load (ETL) tools to preprocess and load match data into Marcotti-Events 
 databases.  They currently load CSV data from club league competitions only, but they will be expanded to the full 
-range of competitions modeled by Marcotti.  
+range of competitions modeled by Marcotti-Events.  
 
 It's necessary to set the following ETL-related variables in the local configuration class:
 
@@ -129,7 +129,7 @@ class LocalConfig(Config):
 
     # Define XML data files
     XML_DATA_DIR = '/path/to/xml/data'
-    XML_DATA = 'xml_file.xml'
+    XML_DATA = ['xml_file.xml']
     
     # Define CSV data files
     CSV_DATA_DIR = '/path/to/data'
@@ -154,8 +154,13 @@ class LocalConfig(Config):
     }
 ```
 
-Data must be loaded into the table in order: first `Suppliers`, then `Overview` and `Personnel`, and finally the 
+CSV data must be loaded into the table in order: first `Suppliers`, then `Overview` and `Personnel`, and finally the 
 `Match` group.  Within these groups, the models are loaded in the order listed in the `CSV_DATA` dictionary. 
+
+XML data tends to be entirely self contained in a single file and formatted according to the vendor's specifications.
+Occasionally CSV data is added for context; if any files are defined in the `CSV_DATA` dictionary those files are
+processed first.
+
 
 To run the loader, execute the following command line:
 
