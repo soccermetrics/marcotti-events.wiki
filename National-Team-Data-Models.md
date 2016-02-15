@@ -5,7 +5,12 @@ are the countries that represent their respective national teams, so no **Clubs*
 * [NationalGroupMatches](#national-group)
 * [NationalKnockoutMatches](#national-knockout)
 * [NationalMatchLineups](#national-lineups)
+* [NationalMatchEvents](#national-matchevents)
 * [NationalGoals](#national-goals)
+* [NationalPenalties](#national-penalties)
+* [NationalBookables](#national-bookables)
+* [NationalSubstitutions](#national-substitutions)
+* [NationalPenaltyShootouts](#national-shootouts)
 * [NationalPenaltyShootoutOpeners](#national-shootout-openers)
 
 
@@ -62,19 +67,101 @@ order to link the players to the national teams participating in the match.
 Attribute | Type | Description
 ----------|------|------------
 id | UUID | _Foreign Key (MatchLineups)_: Unique ID of match lineup record
+is_starting | Boolean | Indicate player in starting lineup (default False)
+is_captain | Boolean | Indicate designated captain at start (default False)
+match_id | UUID| _Foreign Key (Matches)_: Unique ID of match
 team_id | UUID | _Foreign Key (Countries)_: Team of player in match lineup
+player_id | UUID | _Foreign Key (Players)_: Unique ID of player
+position_id | Integer | _Foreign Key (Positions)_: Unique ID of player position
+match | Matches | Reference to Matches object
+team | Countries | Reference to Country object
+player | Players | Reference to Players object
+position | Positions | Reference to Positions object
+
+## [National Match Events](#national-matchevents)
+
+The **NationalMatchEvents** data model inherits from the **MatchEvents** data model and adds the club attribute in 
+order to link teams to some match events.
+
+Attribute | Type | Description
+----------|------|------------
+id | UUID | _Foreign Key (MatchEvents)_: Unique ID of micro event in match
+match_id | UUID | _Foreign Key (Matches)_: Football match in which event occurs
+team_id | UUID | _Foreign Key (Countries)_: Team to which micro event is associated
+period | Integer | Match period
+period_secs | Integer | Number of seconds elapsed in match period
+x | Float | Normalized X coordinate on playing surface where micro event originated
+y | Float | Normalized Y coordinate on playing surface where micro event originated
 team | Countries | Reference to Country object
 
 ## [National Goals](#national-goals)
 
-The **NationalGoals** data model inherits from the **Goals** data model and adds the country attributes in order to 
-credit a specific team with the goal event.
+The **NationalGoals** data model is actually a read-only view that extracts micro events that contain `Goal` actions.
 
 Attribute | Type | Description
 ----------|------|------------
-id | UUID | _Foreign Key (MatchLineups)_: Unique ID of goal event record
+id | UUID | _Foreign Key (NationalMatchEvents)_: Micro event that contains a `Goal` action
+action_id | UUID | _Foreign Key (MatchActions)_: The `Goal` action
+match_id | UUID | _Foreign Key (Matches)_: Football match in which event occurs
 team_id | UUID | _Foreign Key (Countries)_: Team credited with goal
-team | Countries | Reference to Country object
+lineup_id | UUID | _Foreign Key (MatchLineups)_: Player in match lineup who scored goal
+period | Integer | Match period
+period_secs | Integer | Number of seconds elapsed in match period
+x | Float | Normalized X coordinate on playing surface where goal occurred
+y | Float | Normalized Y coordinate on playing surface where goal occurred
+
+## [National Penalties](#national-penalties)
+
+The **NationalPenalties** data model is a read-only view that extracts micro events that contain `Penalty` actions.
+
+Attribute | Type | Description
+----------|------|------------
+id | UUID | _Foreign Key (NationalMatchEvents)_: Micro event that contains a `Penalty` action
+match_id | UUID | _Foreign Key (Matches)_: Football match in which event occurs
+team_id | UUID | _Foreign Key (Countries)_: Team credited with penalty
+lineup_id | UUID | _Foreign Key (MatchLineups)_: Player in match lineup who took penalty
+period | Integer | Match period
+period_secs | Integer | Number of seconds elapsed in match period
+
+## [National Bookables](#national-bookables)
+
+The **NationalBookables** data model is a read-only view that extracts micro events that contain `Card` actions -- a 
+card was shown to a player.
+
+Attribute | Type | Description
+----------|------|------------
+id | UUID | _Foreign Key (NationalMatchEvents)_: Micro event that contains a `Card` action
+match_id | UUID | _Foreign Key (Matches)_: Football match in which event occurs
+team_id | UUID | _Foreign Key (Countries)_: Team of player shown card
+lineup_id | UUID | _Foreign Key (MatchLineups)_: Player in match lineup who was shown card
+period | Integer | Match period
+period_secs | Integer | Number of seconds elapsed in match period
+
+## [National Substitutions](#national-substitutions)
+
+The **NationalSubstitutions** data model is a read-only view that extracts micro events that contain `Substitution` 
+actions.
+
+Attribute | Type | Description
+----------|------|------------
+id | UUID | _Foreign Key (NationalMatchEvents)_: Micro event that contains a `Substitution` action
+match_id | UUID | _Foreign Key (Matches)_: Football match in which event occurs
+team_id | UUID | _Foreign Key (Countries)_: Team of player(s) substituted
+lineup_id | UUID | _Foreign Key (MatchLineups)_: Player in match lineup involved in substitution
+period | Integer | Match period
+period_secs | Integer | Number of seconds elapsed in match period
+
+## [National Penalty Shootouts](#national-shootouts)
+
+The **NationalPenaltyShootouts** data model is a read-only view that extracts micro events that contain `Shootout 
+Penalty` actions.
+
+Attribute | Type | Description
+----------|------|------------
+id | UUID | _Foreign Key (NationalMatchEvents)_: Micro event that contains a `Shootout Penalty` action
+match_id | UUID | _Foreign Key (Matches)_: Football match in which event occurs
+team_id | UUID | _Foreign Key (Countries)_: Team of player taking penalty
+lineup_id | UUID | _Foreign Key (MatchLineups)_: Player in match lineup taking penalty in shootout
 
 ## [National Penalty Shootout Openers](#national-shootout-openers)
 
