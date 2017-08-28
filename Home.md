@@ -3,7 +3,8 @@ Welcome to the **Marcotti-Events** wiki!
 Marcotti-Events is the new name of the Football Match Events Database schema. It is a data schema created by 
 Soccermetrics to build match databases for football (soccer) matches.
 
-Marcotti-Events databases captures historical data and the finely-grained micro events that make up a football match.  
+Marcotti-Events databases captures historical data and the finely-grained micro events that make up a football match.
+
 These events include ball touch events and player positions that are parametrized by match time and field coordinates. 
 The data stored in these data models are used to enable and support research activities for the benefit of
 the football analytics community.
@@ -19,8 +20,8 @@ do with him, but [he did appreciate the gesture.](http://www.soccermetrics.net/v
 
 The Marcotti project grew out of a desire to model football data in a sensible way, load it one time into a database 
 and access it in multiple times and in multiple ways.  As sport data become more finely grained and voluminous, 
-database models and their associated tools must be of sufficient quality to load and access data with confidence. It 
-was from this challenge that Marcotti-Events was born.
+it's even more important to create database models and tools of sufficient quality to load and access data with 
+confidence. It was from this challenge that Marcotti-Events was born.
 
 
 ### History of Marcotti-Events

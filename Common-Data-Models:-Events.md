@@ -26,6 +26,7 @@ Match Period | Description
 2 | Second half
 3 | First extra time period
 4 | Second extra time period
+5 | Penalty kick shootout
 
 The _(x,y)_-position is expressed in terms of normalized coordinates on a square pitch; i.e. length varies from 0.0 
 to 100.0 and width from 0.0 to 100.0.  (This is one of the reasons why length/width dimensions are tracked for match 
@@ -37,6 +38,7 @@ Attribute | Type | Description
 ----------|------|------------
 id | UUID | Unique ID of the micro event
 match_id | UUID | _Foreign Key (Matches)_: Football match in which event occurs
+timestamp | String | ISO 8601 timestamp at which event was created by data provider
 period | Integer | Match period
 period_secs | Integer | Number of seconds elapsed in match period
 x | Float | Normalized X coordinate on playing surface where micro event originated
@@ -50,7 +52,7 @@ per event.
 Most actions involve a player touching the ball, but some actions, such as ball out of play or start/end of periods, 
 do not. Actions contain normalized _(x,y,z)_-positions of the ball at the end of the micro event, which is only 
 populated when a player touches the ball.  The _x_ and _y_ coordinates are normalized from 0.0 to 100.0; the _z_ 
-coordinates are also normalized.
+coordinates are also normalized so that 1.0 is at the top of the crossbar.
 
 Attribute | Type | Description
 ----------|------|------------
@@ -60,6 +62,7 @@ lineup_id | UUID | _Foreign Key (MatchLineups)_: Player in match lineup
 x_end | Float | Normalized X coordinate on playing surface where action ended
 y_end | Float | Normalized Y coordinate on playing surface where action ended
 z_end | Float | Normalized Z coordinate on playing surface where action ended
+is_success | Boolean | Flag indicating success of in-match action, which connotes specific meaning (default True)
 
 ## [Match Action Modifiers](#match-action-modifiers)
 

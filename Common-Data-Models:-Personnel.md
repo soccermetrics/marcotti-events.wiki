@@ -20,6 +20,7 @@ Attribute | Type | Field Parameters | Description
 ----------|------|---|----------
 person_id | UUID | | Unique ID of person
 first_name | Unicode | 40-char limit | First name (_required_)
+known_first_name | Unicode | 40-char limit | Alternate first name used by player
 middle_name | Unicode | 40-char limit | Middle name(s)
 last_name | Unicode | 40-char limit | Primary surname (_required_)
 second_last_name | Unicode | 40-char limit | Second surname, usually a matronymic
@@ -31,7 +32,7 @@ country | Countries | | Reference to country object
 
 ### full_name
 
-_Property_. The person's commonly known full name, following naming order conventions.  If a person has a nickname, 
+_Property_ or _expression_. The person's commonly known full name, following naming order conventions.  If a person has a nickname,
 that name becomes the person's full name.
 
 ### official_name

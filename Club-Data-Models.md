@@ -1,4 +1,4 @@
-These data models are specific to the club version of the Marcotti data schema.
+These data models are specific to the club version of the Marcotti-Events data schema.
 
 * [Clubs](#club)
 * [ClubFriendlyMatches](#club-friendly)
@@ -6,7 +6,12 @@ These data models are specific to the club version of the Marcotti data schema.
 * [ClubGroupMatches](#club-group)
 * [ClubKnockoutMatches](#club-knockout)
 * [ClubMatchLineups](#club-lineups)
+* [ClubMatchEvents](#club-matchevents)
 * [ClubGoals](#club-goals)
+* [ClubPenalties](#club-penalties)
+* [ClubBookables](#club-bookables)
+* [ClubSubstitutions](#club-substitutions)
+* [ClubPenaltyShootouts](#club-shootouts)
 * [ClubPenaltyShootoutOpeners](#club-shootout-openers)
 
 
@@ -90,19 +95,100 @@ link the players to the clubs participating in the match.
 Attribute | Type | Description
 ----------|------|------------
 id | UUID | _Foreign Key (MatchLineups)_: Unique ID of match lineup record
+is_starting | Boolean | Indicate player in starting lineup (default False)
+is_captain | Boolean | Indicate designated captain at start (default False)
+match_id | UUID| _Foreign Key (Matches)_: Unique ID of match
 team_id | UUID | _Foreign Key (Clubs)_: Team of player in match lineup
+player_id | UUID | _Foreign Key (Players)_: Unique ID of player
+position_id | Integer | _Foreign Key (Positions)_: Unique ID of player position
+match | Matches | Reference to Matches object
+team | Clubs | Reference to Club object
+player | Players | Reference to Players object
+position | Positions | Reference to Positions object
+
+## [Club Match Events](#club-matchevents)
+
+The **ClubMatchEvents** data model inherits from the **MatchEvents** data model and adds the club attribute in order 
+to link teams to some match events.
+
+Attribute | Type | Description
+----------|------|------------
+id | UUID | _Foreign Key (MatchEvents)_: Unique ID of micro event in match
+match_id | UUID | _Foreign Key (Matches)_: Football match in which event occurs
+team_id | UUID | _Foreign Key (Clubs)_: Team to which micro event is associated
+period | Integer | Match period
+period_secs | Integer | Number of seconds elapsed in match period
+x | Float | Normalized X coordinate on playing surface where micro event originated
+y | Float | Normalized Y coordinate on playing surface where micro event originated
 team | Clubs | Reference to Club object
 
 ## [Club Goals](#club-goals)
 
-The **ClubGoals** data model inherits from the **Goals** data model and adds the club attributes in order to credit 
-a specific team with the goal event.
+The **ClubGoals** data model is actually a read-only view that extracts micro events that contain `Goal` actions.
 
 Attribute | Type | Description
 ----------|------|------------
-id | UUID | _Foreign Key (MatchLineups)_: Unique ID of goal event record
+id | UUID | _Foreign Key (ClubMatchEvents)_: Micro event that contains a `Goal` action
+action_id | UUID | _Foreign Key (MatchActions)_: The `Goal` action
+match_id | UUID | _Foreign Key (Matches)_: Football match in which event occurs
 team_id | UUID | _Foreign Key (Clubs)_: Team credited with goal
-team | Clubs | Reference to Club object
+lineup_id | UUID | _Foreign Key (MatchLineups)_: Player in match lineup who scored goal
+period | Integer | Match period
+period_secs | Integer | Number of seconds elapsed in match period
+x | Float | Normalized X coordinate on playing surface where goal occurred
+y | Float | Normalized Y coordinate on playing surface where goal occurred
+
+## [Club Penalties](#club-penalties)
+
+The **ClubPenalties** data model is a read-only view that extracts micro events that contain `Penalty` actions.
+
+Attribute | Type | Description
+----------|------|------------
+id | UUID | _Foreign Key (ClubMatchEvents)_: Micro event that contains a `Penalty` action
+match_id | UUID | _Foreign Key (Matches)_: Football match in which event occurs
+team_id | UUID | _Foreign Key (Clubs)_: Team credited with penalty
+lineup_id | UUID | _Foreign Key (MatchLineups)_: Player in match lineup who took penalty
+period | Integer | Match period
+period_secs | Integer | Number of seconds elapsed in match period
+
+## [Club Bookables](#club-bookables)
+
+The **ClubBookables** data model is a read-only view that extracts micro events that contain `Card` actions -- a card
+was shown to a player.
+
+Attribute | Type | Description
+----------|------|------------
+id | UUID | _Foreign Key (ClubMatchEvents)_: Micro event that contains a `Card` action
+match_id | UUID | _Foreign Key (Matches)_: Football match in which event occurs
+team_id | UUID | _Foreign Key (Clubs)_: Team of player shown card
+lineup_id | UUID | _Foreign Key (MatchLineups)_: Player in match lineup who was shown card
+period | Integer | Match period
+period_secs | Integer | Number of seconds elapsed in match period
+
+## [Club Substitutions](#club-substitutions)
+
+The **ClubSubstitutions** data model is a read-only view that extracts micro events that contain `Substitution` actions.
+
+Attribute | Type | Description
+----------|------|------------
+id | UUID | _Foreign Key (ClubMatchEvents)_: Micro event that contains a `Substitution` action
+match_id | UUID | _Foreign Key (Matches)_: Football match in which event occurs
+team_id | UUID | _Foreign Key (Clubs)_: Team of player(s) substituted
+lineup_id | UUID | _Foreign Key (MatchLineups)_: Player in match lineup involved in substitution
+period | Integer | Match period
+period_secs | Integer | Number of seconds elapsed in match period
+
+## [Club Penalty Shootouts](#club-shootouts)
+
+The **ClubPenaltyShootouts** data model is a read-only view that extracts micro events that contain `Shootout 
+Penalty` actions.
+
+Attribute | Type | Description
+----------|------|------------
+id | UUID | _Foreign Key (ClubMatchEvents)_: Micro event that contains a `Shootout Penalty` action
+match_id | UUID | _Foreign Key (Matches)_: Football match in which event occurs
+team_id | UUID | _Foreign Key (Clubs)_: Team of player taking penalty
+lineup_id | UUID | _Foreign Key (MatchLineups)_: Player in match lineup taking penalty in shootout
 
 ## [Club Penalty Shootout Openers](#club-shootout-openers)
 

@@ -36,6 +36,7 @@ Attribute | Type | Field Parameters | Description
 ----------|------|------------------|-------------
 id | UUID | | Unique ID of country
 name | Unicode | 60-char limit | FIFA country
+code | String | 3-char limit | FIFA Trigramme (three-letter code) that represents FIFA country
 confederation | ConfederationType | | FIFA-affiliated confederation of which country is a member
 
 ## [Domestic Competitions](#domestic-comp)
@@ -120,7 +121,7 @@ The **VenueHistory** data model contains data on the seating and field configura
 Attribute | Type | Field Parameters | Description
 ----------|------|------------------|------------
 id | UUID | | Unique ID of venue configuration
-date | Date | | Effective date of venue configuration
+eff_date | Date | | Effective date of venue configuration
 length | Integer | 90 to 120 | Length of venue playing surface in meters (default 105)
 width | Integer | 45 to 90 | Width of venue playing surface in meters (default 68)
 capacity | Integer | >= 0 | Total venue capacity, seated + unseated (default 0)

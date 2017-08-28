@@ -16,12 +16,8 @@ to Club and National Team schemas.
 Attribute | Type | Field Parameters | Description
 ----------|------|------------------|------------
 id | UUID | | Unique ID of match
-first_half_length | Integer | > 0 | Total length of first period (default 45)
-second_half_length | Integer | >= 0 | Total length of second period (default 45)
-first_extra_length | Integer | >= 0 | Total length of first extra period (default 0)
-second_extra_length | Integer | >= 0 | Total length of second extra period (default 0)
 attendance | Integer | >= 0 | Attendance at match (default 0)
-date | Date | | Date of match
+match_date | Date | | Date of match
 competition_id | UUID | | _Foreign Key (Competitions)_: Domestic/International competition that match belongs to
 season_id | Integer | | _Foreign Key (Seasons)_: Season of competition
 venue_id | UUID | | _Foreign Key (Venues)_: Match venue
@@ -60,6 +56,7 @@ data models.
 Attribute | Type | Description
 ----------|------|------------
 id | UUID | Unique ID of match lineup record
+number | Integer | Shirt number worn by player
 is_starting | Boolean | Indicate player in starting lineup (default False)
 is_captain | Boolean | Indicate designated captain at start (default False)
 match_id | UUID| _Foreign Key (Matches)_: Unique ID of match
