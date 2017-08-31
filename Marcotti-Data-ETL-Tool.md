@@ -1,5 +1,5 @@
-This section will describe the Extraction, Transformation, and Load (ETL) tools that read match data into the 
-Marcotti-Events databases. Just an outline of what will be fleshed out later.
+This section describes the Extraction, Transformation, and Load (ETL) tools that read match data into the
+Marcotti-Events databases.
 
 ## ETL Process
 
@@ -29,21 +29,3 @@ Items about preparing data for ETL.  Things to watch out for.
 ## Loading Data
 
 Describe data loading process.  Likely setup of filenames, paths, mapping fields.
-
-## Loading Tutorial
-
-An example to illustrate ETL process.
-
-## ETL Documentation
-
-More specific documentation here.
-
-## ETL Roadmap
-
-Development roadmap for ETL tools
-
-* Separate extraction, transformation, loading steps in own methods
-* Field mapping settings
-* Better workflow
-* Consider third-party ETL libraries (petl or mETL)
-

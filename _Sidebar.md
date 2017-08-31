@@ -3,6 +3,8 @@
 * [Testing][test]
 * [Creating Databases][databases]
 * [Marcotti ETL Tool][etl]
+    * [ETL Tutorial][etl_tutor]
+    * [ETL Documentation][etl_doc]
 * [Contribute][contribute]
 * [Best Practices][cookbook]
 * Common Data Models
@@ -20,6 +22,8 @@
 [test]: https://github.com/soccermetrics/marcotti-events/wiki/Testing
 [databases]: https://github.com/soccermetrics/marcotti-events/wiki/How-To-Create-Marcotti-Databases
 [etl]: https://github.com/soccermetrics/marcotti-events/wiki/Marcotti-Data-ETL-Tool
+[etl_tutor]: https://github.com/soccermetrics/marcotti-events/wiki/Marcotti-Data-ETL-Tutorial
+[etl_doc]: https://github.com/soccermetrics/marcotti-events/wiki/Marcotti-Data-ETL-Documentation
 [contribute]: https://github.com/soccermetrics/marcotti-events/wiki/Contributing-to-Marcotti
 [cookbook]: https://github.com/soccermetrics/marcotti-events/wiki/Marcotti-Best-Practices-and-Cookbook
 [overview]: https://github.com/soccermetrics/marcotti-events/wiki/Common-Data-Models:-Overview
