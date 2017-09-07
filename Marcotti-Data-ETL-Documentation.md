@@ -12,14 +12,14 @@ database.
 
 Parameters:
 
-* _transform_: Data transformation object for all data entities.
-* _load_: Data loading object for all data entities.
+* _transform_: Data transformation object for all data models in class.
+* _load_: Data loading object for all data models in class.
 * _supplier_: Name of third-party data supplier.
 * _session_: Database transaction session object.
 
 #### workflow(entity, *data)
 
-Implements the ETL workflow for a specific data entity:
+Implements the ETL workflow for a specific data model:
 
 1. Combine data extracted from data sources
 2. Transform and validate combined data into IDs and enums in the Marcotti database.
@@ -46,7 +46,7 @@ Parameters:
 
 _Usage: WorkflowBase(session, supplier)_
 
-Base class of data transformation and loading classes.  Sets the
+Base class for data transformation and loading classes.  Sets the
 database session attribute and the third-party supplier ID (if a
 supplier is given).
 
@@ -73,18 +73,3 @@ Converts ISO date string into datetime.date object.
 Parameters:
 
 * _iso_date_: Date string in ISO 8601 (YYYY-MM-DD) format.
-
-
-## MarcottiTransform class
-
-Docs about MarcottiTransform are here
-
-
-## MarcottiEventTransform class
-
-Docs about MarcottiEventTransform are here
-
-
-## MarcottiLoad class
-
-Docs about MarcottiLoad are here
