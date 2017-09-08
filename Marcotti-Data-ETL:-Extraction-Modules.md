@@ -556,33 +556,145 @@ Returns:
 
 ### BaseXML class
 
-Docs for BaseXML class here
+_Usage: BaseXML(settings)_
+
+Base class for data extraction from an XML file. Sets the `directory`
+attribute the points to the location of the data files, and the
+`data_file` attribute the points to the name of the individual file.
+
+The class contains `supplier` and `feed_class` attributes that are
+defined by XML data extraction classes that inherit this base class.
+
+Parameters:
+
+* _settings_: The configuration settings object, created when the user
+ran the database setup tool.
 
 #### extract()
 
+Parses the XML file according to the structure of the XML document as
+defined in the `feed_class` attribute.
+
+Returns:
+
+* A list of objects that represents the content of the XML file.
+
+
 ### FeedElement class
 
-Docs for FeedElement class here
+_Usage: FeedElement(**kwargs)_
+
+Applies extraction methods to a structured XML feed.
+
+This class is subclassed by a class that expresses the structure
+of the XML document.
+
+Parameters:
+
+* _**kwargs_: keyword arguments that define the attributes of the XML
+
 
 #### add_child(child)
 
+Add child object to the list of children objects relative to current XML node.
+
+Parameters:
+
+* _child_: XML object that will be added to the XML node's children.
+
 #### add_data(data)
 
+Encode data in UTF-8 and append it to the `data` attribute.
+
+Parameters:
+
+* _data_: String content
+
 #### get_children(cls, count=None)
+
+Retrieve `count` children of the current XML node that are of a
+specific element, which is represented by a class.
+
+If `count` is None, return a list of all children.
+
+If `count` is greater than the number of children, return None.
+
+If `count` is one, return the text contained in the child object.
+
+Parameters:
+
+* _cls_: Class that represents a specific element of the XML structure.
+
+* _count_: Number of child objects to be retrieved (default: None).
+
+Returns:
+
+* List of child objects, or text contained in single child object.
 
 
 ### FeedParser class
 
-Docs for FeedParser class here
+_Usage: FeedParser(_cls)_
+
+The target parser class for XML document with known structure.
+
+This structure is the required
+[target parser interface](https://lxml.de/parsing.html#the-target-parser-interface) for `lxml`.
+
+Parameter:
+
+* _ _cls_: The feed class which defines the structure of the XML document
 
 #### _find_element_class(tag)
 
+Retrieve node of specific tag from the last element in the list of feed
+elements, or from the feed class.
+
+If no reference to the node can be found, return None.
+
+Parameters:
+
+* _tag_: Name of XML node object.
+
 #### _reset()
+
+Sets the following attributes to empty lists: `feed_elements`,
+`tag_stack`, and `roots`.
 
 #### close()
 
+Resets the parser and returns an XML tree.
+
+Returns:
+
+* List of node objects from the XML document.
+
 #### data(data)
+
+Add textual data within element at end of list of XML objects.
+
+Parameters:
+
+* _data_: Textual data
 
 #### end(tag)
 
+Called when the end tag is encountered, the object at the end of the
+list of feed elements is added to the XML tree or nested to the
+previous feed element, if it exists.
+
+Parameters:
+
+* _tag_: Name of current node. (This parameter is required but not
+used by this parser.)
+
 #### start(tag, attributes)
+
+Called when the start tag is encountered, an XML class that corresponds
+to the tag is added to the feed elements.  If no XML class can be
+found, `None` is added to the feed elements.
+
+Parameters:
+
+* _tag_: Name of XML node object
+* _attributes_: Attributes of the XML node, defined as a dictionary
